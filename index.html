@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Haider Solutions — A professional AI-powered chatbot assistant for intelligent conversations."
+    />
+    <meta name="theme-color" content="#0a0a0f" />
+    <title>Haider Solutions | AI Assistant</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- =============================================
+         APP WRAPPER
+         ============================================= -->
+    <div class="app-wrapper" id="app-wrapper">
+
+      <!-- =============================================
+           HEADER / BRANDING
+           ============================================= -->
+      <header class="app-header" id="app-header" role="banner">
+        <div class="header-inner">
+
+          <!-- Logo / Wordmark -->
+          <div class="brand" id="brand">
+            <!-- Animated logo icon -->
+            <div class="brand-icon" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 32 32"
+                fill="none"
+                class="brand-svg"
+              >
+                <!-- Outer hexagon shape -->
+                <path
+                  d="M16 2L28 9V23L16 30L4 23V9L16 2Z"
+                  stroke="url(#hexGrad)"
+                  stroke-width="1.5"
+                  fill="rgba(124,58,237,0.12)"
+                />
+                <!-- Inner AI symbol — stylized "H" -->
+                <path
+                  d="M11 10V22M21 10V22M11 16H21"
+                  stroke="url(#hexGrad)"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <defs>
+                  <linearGradient id="hexGrad" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#7c3aed" />
+                    <stop offset="100%" stop-color="#06b6d4" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <!-- Wordmark -->
+            <div class="brand-text">
+              <h1 class="brand-name">Haider Solutions</h1>
+              <span class="brand-tagline">AI Assistant</span>
+            </div>
+          </div>
+
+          <!-- Status Indicator -->
+          <div class="status-badge" id="status-badge" aria-label="AI status: Online">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-label">Online</span>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- =============================================
+           MAIN CHAT AREA
+           ============================================= -->
+      <main class="chat-container" id="chat-container" role="main">
+
+        <!-- Chat message window — messages are injected here by JS -->
+        <div
+          class="chat-window"
+          id="chat-window"
+          role="log"
+          aria-live="polite"
+          aria-label="Chat messages"
+        >
+          <!-- Welcome message (static, shown on load) -->
+          <div class="welcome-card" id="welcome-card" aria-hidden="false">
+            <div class="welcome-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="22" stroke="url(#wGrad)" stroke-width="1.5" fill="rgba(124,58,237,0.08)" />
+                <path d="M16 24C16 19.582 19.582 16 24 16C28.418 16 32 19.582 32 24C32 28.418 28.418 32 24 32" stroke="url(#wGrad)" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="3" fill="url(#wGrad)" />
+                <path d="M24 10V14M24 34V38M10 24H14M34 24H38" stroke="url(#wGrad)" stroke-width="2" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="wGrad" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#7c3aed"/>
+                    <stop offset="100%" stop-color="#06b6d4"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <h2 class="welcome-title">Welcome to Haider Solutions</h2>
+            <p class="welcome-subtitle">
+              Your intelligent AI assistant is ready. Ask me anything — I'm here to help.
+            </p>
+            <!-- Quick-start suggestion chips -->
+            <div class="suggestion-chips" id="suggestion-chips" role="list">
+              <button class="chip" role="listitem" data-text="What can you do?" aria-label="Suggestion: What can you do?">What can you do?</button>
+              <button class="chip" role="listitem" data-text="Tell me something interesting." aria-label="Suggestion: Tell me something interesting">Tell me something interesting</button>
+              <button class="chip" role="listitem" data-text="How does AI work?" aria-label="Suggestion: How does AI work?">How does AI work?</button>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- =============================================
+           INPUT BAR (fixed at bottom)
+           ============================================= -->
+      <footer class="input-bar" id="input-bar" role="contentinfo">
+        <div class="input-inner">
+
+          <!-- Textarea for user message -->
+          <div class="input-wrapper">
+            <textarea
+              id="user-input"
+              class="user-input"
+              placeholder="Message Haider Solutions…"
+              rows="1"
+              maxlength="4000"
+              autocomplete="off"
+              spellcheck="true"
+              aria-label="Type your message"
+            ></textarea>
+          </div>
+
+          <!-- Send button -->
+          <button
+            id="send-btn"
+            class="send-btn"
+            aria-label="Send message"
+            title="Send message (Enter)"
+            disabled
+          >
+            <!-- Send (paper-plane) icon -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              class="send-icon"
+              aria-hidden="true"
+            >
+              <path
+                d="M22 2L11 13"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M22 2L15 22L11 13L2 9L22 2Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+        </div>
+
+        <!-- Footer note -->
+        <p class="input-hint" id="input-hint">
+          Press <kbd>Enter</kbd> to send · <kbd>Shift + Enter</kbd> for new line
+        </p>
+      </footer>
+
+    </div><!-- /.app-wrapper -->
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+  </body>
+</html>

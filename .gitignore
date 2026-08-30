@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Environment variables — contains secret API keys, NEVER commit this
+.env
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.log
